@@ -80,7 +80,7 @@ public final class Friends {
         if (client.getConnection() == null) return List.of();
         List<String> names = new ArrayList<>();
         for (PlayerInfo info : client.getConnection().getOnlinePlayers())
-            if (info.getProfile() != null) names.add(info.getProfile().getName());
+            if (info.getProfile() != null) names.add(info.getProfile().name());
         names.sort(String.CASE_INSENSITIVE_ORDER);
         return names;
     }
