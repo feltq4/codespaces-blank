@@ -1,14 +1,14 @@
 package com.extranightvision.gui;
 
 import com.extranightvision.Config;
+import com.extranightvision.Friends;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-
 import java.util.Locale;
 
-/** Main menu: ON/OFF, width, height, entity lists. Big buttons only, so it is easy to tap on a phone. */
+/** Compact menu with large controls for touch-screen use. */
 public class MainScreen extends Screen {
     private Button toggleButton;
     private Button widthLabel;
@@ -21,8 +21,8 @@ public class MainScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        int rowH = 26;
-        int rows = 6;
+        int rowH = 25;
+        int rows = 8;
         int y = Math.max(6, (this.height - rows * rowH) / 2);
 
         Button header = Button.builder(Component.literal("Extra Night Vision"), b -> {})
@@ -49,6 +49,16 @@ public class MainScreen extends Screen {
                 .bounds(cx - 122, y, 244, 22).build());
         y += rowH;
 
+        this.addRenderableWidget(Button.builder(Component.literal("Friend groups..."), b ->
+                Minecraft.getInstance().gui.setScreen(new FriendGroupsScreen(this)))
+                .bounds(cx - 122, y, 244, 22).build());
+        y += rowH;
+
+        this.addRenderableWidget(Button.builder(Component.literal("Friends: " + Friends.activeGroupName()), b ->
+                Minecraft.getInstance().gui.setScreen(new FriendsScreen(this)))
+                .bounds(cx - 122, y, 244, 22).build());
+        y += rowH;
+
         this.addRenderableWidget(Button.builder(Component.literal("Done"), b -> this.onClose())
                 .bounds(cx - 122, y, 244, 22).build());
     }
@@ -66,7 +76,8 @@ public class MainScreen extends Screen {
         String name = isWidth ? "Width" : "Height";
         addStep(x, y, 36, "-1", isWidth, -1.0);
         addStep(x + 38, y, 36, "-.1", isWidth, -0.1);
-        Button label = Button.builder(Component.literal(name + ": " + fmt(isWidth ? Config.width : Config.height)), b -> {})
+        Button label = Button.builder(Component.literal(name + ": " +
+                fmt(isWidth ? Config.width : Config.height)), b -> {})
                 .bounds(x + 76, y, 92, 22).build();
         label.active = false;
         this.addRenderableWidget(label);
@@ -77,18 +88,14 @@ public class MainScreen extends Screen {
 
     private void addStep(int x, int y, int w, String text, boolean isWidth, double delta) {
         this.addRenderableWidget(Button.builder(Component.literal(text), b -> {
-            if (isWidth) {
-                Config.width = Config.clamp(Config.width + delta);
-            } else {
-                Config.height = Config.clamp(Config.height + delta);
-            }
+            if (isWidth) Config.width = Config.clamp(Config.width + delta);
+            else Config.height = Config.clamp(Config.height + delta);
             Config.bump();
             widthLabel.setMessage(Component.literal("Width: " + fmt(Config.width)));
             heightLabel.setMessage(Component.literal("Height: " + fmt(Config.height)));
         }).bounds(x, y, w, 22).build());
     }
 
-    /** Called whenever this screen is closed or replaced: save settings to disk. */
     @Override
     public void removed() {
         Config.save();
