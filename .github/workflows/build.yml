@@ -2,7 +2,7 @@ name: Build mod
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, port/minecraft-1.21.11 ]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -29,13 +29,13 @@ jobs:
       - name: Save jar as build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: extra-night-vision-jar
-          path: build/libs/*.jar
+          name: extra-night-vision-1.21.11
+          path: build/libs/*[!sources].jar
 
-      - name: Publish jar to the "latest" release
+      - name: Publish jar to the "latest-1.21.11" release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: Latest build
-          files: build/libs/*.jar
-          make_latest: true
+          tag_name: latest-1.21.11
+          name: Extra Night Vision 1.21.11
+          files: build/libs/*[!sources].jar
+          make_latest: false
