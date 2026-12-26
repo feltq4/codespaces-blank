@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
@@ -44,7 +45,7 @@ public class ExtraNightVisionClient implements ClientModInitializer {
             }
             while (openGuiKey.consumeClick()) {
                 if (client.player != null) {
-                    client.gui.setScreen(new MainScreen());
+                    client.setScreen(new MainScreen());
                 }
             }
         });
