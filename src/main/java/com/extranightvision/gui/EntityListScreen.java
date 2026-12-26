@@ -80,7 +80,7 @@ public class EntityListScreen extends Screen {
         int labelW = rowsWidth - backW - arrowW * 2 - 6;
         int x = rowsLeft;
         this.addRenderableWidget(Button.builder(Component.literal("Back"), b ->
-                Minecraft.getInstance().gui.setScreen(parent)).bounds(x, navY, backW, 20).build());
+                Minecraft.getInstance().setScreen(parent)).bounds(x, navY, backW, 20).build());
         x += backW + 2;
         this.addRenderableWidget(Button.builder(Component.literal("<"), b -> {
             if (page > 0) {
