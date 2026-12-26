@@ -6,7 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 
 public class ExtraNightVisionClient implements ClientModInitializer {
@@ -20,7 +20,7 @@ public class ExtraNightVisionClient implements ClientModInitializer {
         Config.load();
 
         KeyMapping.Category category = KeyMapping.Category.register(
-                Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+                ResourceLocation.fromNamespaceAndPath(MOD_ID, "main"));
 
         openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.extranightvision.open_gui",
@@ -44,7 +44,7 @@ public class ExtraNightVisionClient implements ClientModInitializer {
             }
             while (openGuiKey.consumeClick()) {
                 if (client.player != null) {
-                    client.gui.setScreen(new MainScreen());
+                    client.setScreen(new MainScreen());
                 }
             }
         });
