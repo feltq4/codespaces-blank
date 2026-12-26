@@ -3,7 +3,7 @@
   "id": "extranightvision",
   "version": "${version}",
   "name": "Extra Night Vision",
-  "description": "Client-side hitbox resizer with a GUI, keybinds and a session friends list. Despite the name, this mod has nothing to do with night vision.",
+  "description": "Client-side entity hitbox visualizer/resizer with a GUI, keybinds and a session friends list.",
   "authors": [ "You" ],
   "license": "MIT",
   "environment": "client",
@@ -12,9 +12,9 @@
   },
   "mixins": [ "extranightvision.mixins.json" ],
   "depends": {
-    "fabricloader": ">=0.19.3",
-    "minecraft": "~26.2",
-    "java": ">=25",
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }
