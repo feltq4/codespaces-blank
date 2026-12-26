@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.Locale;
 
-/** Main menu: ON/OFF, width, height, entity lists. Big buttons only, so it is easy to tap on a phone. */
+/** Main menu: ON/OFF, width, height, entity lists. Big buttons for touch screens. */
 public class MainScreen extends Screen {
     private Button toggleButton;
     private Button widthLabel;
@@ -45,7 +45,7 @@ public class MainScreen extends Screen {
         y += rowH;
 
         this.addRenderableWidget(Button.builder(Component.literal("Entity lists..."), b ->
-                Minecraft.getInstance().gui.setScreen(new EntityListScreen(this)))
+                Minecraft.getInstance().setScreen(new EntityListScreen(this)))
                 .bounds(cx - 122, y, 244, 22).build());
         y += rowH;
 
@@ -88,7 +88,6 @@ public class MainScreen extends Screen {
         }).bounds(x, y, w, 22).build());
     }
 
-    /** Called whenever this screen is closed or replaced: save settings to disk. */
     @Override
     public void removed() {
         Config.save();
