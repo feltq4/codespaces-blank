@@ -8,9 +8,8 @@ import net.minecraft.network.chat.Component;
 
 import java.util.Locale;
 
-/** Main menu: ON/OFF, width, height, entity lists. Big buttons only, so it is easy to tap on a phone. */
+/** Main menu: ON/OFF, width, height, and entity lists. */
 public class MainScreen extends Screen {
-    private Button toggleButton;
     private Button widthLabel;
     private Button heightLabel;
 
@@ -31,12 +30,11 @@ public class MainScreen extends Screen {
         this.addRenderableWidget(header);
         y += rowH;
 
-        toggleButton = Button.builder(toggleText(), b -> {
+        this.addRenderableWidget(Button.builder(toggleText(), b -> {
             Config.enabled = !Config.enabled;
             Config.bump();
             b.setMessage(toggleText());
-        }).bounds(cx - 122, y, 244, 22).build();
-        this.addRenderableWidget(toggleButton);
+        }).bounds(cx - 122, y, 244, 22).build());
         y += rowH;
 
         widthLabel = addSizeRow(y, true);
@@ -45,7 +43,7 @@ public class MainScreen extends Screen {
         y += rowH;
 
         this.addRenderableWidget(Button.builder(Component.literal("Entity lists..."), b ->
-                Minecraft.getInstance().gui.setScreen(new EntityListScreen(this)))
+                Minecraft.getInstance().setScreen(new EntityListScreen(this)))
                 .bounds(cx - 122, y, 244, 22).build());
         y += rowH;
 
@@ -57,8 +55,8 @@ public class MainScreen extends Screen {
         return Component.literal("Enlarged hitboxes: " + (Config.enabled ? "ON" : "OFF"));
     }
 
-    private static String fmt(double v) {
-        return String.format(Locale.ROOT, "%.2fx", v);
+    private static String fmt(double value) {
+        return String.format(Locale.ROOT, "%.2fx", value);
     }
 
     private Button addSizeRow(int y, boolean isWidth) {
@@ -75,7 +73,7 @@ public class MainScreen extends Screen {
         return label;
     }
 
-    private void addStep(int x, int y, int w, String text, boolean isWidth, double delta) {
+    private void addStep(int x, int y, int width, String text, boolean isWidth, double delta) {
         this.addRenderableWidget(Button.builder(Component.literal(text), b -> {
             if (isWidth) {
                 Config.width = Config.clamp(Config.width + delta);
@@ -85,10 +83,9 @@ public class MainScreen extends Screen {
             Config.bump();
             widthLabel.setMessage(Component.literal("Width: " + fmt(Config.width)));
             heightLabel.setMessage(Component.literal("Height: " + fmt(Config.height)));
-        }).bounds(x, y, w, 22).build());
+        }).bounds(x, y, width, 22).build());
     }
 
-    /** Called whenever this screen is closed or replaced: save settings to disk. */
     @Override
     public void removed() {
         Config.save();
